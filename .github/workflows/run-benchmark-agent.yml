@@ -25,10 +25,10 @@ permissions:
 jobs:
   benchmark:
     name: Run pinned reusable benchmark workflow
-    uses: alexandrepedrosaai/Windows-AGI-Mesh/.github/workflows/agi-mesh-benchmark-agent.yml@595c78cfbce664decc78ca9f817a92cf2d5b3cf8
+    uses: alexandrepedrosaai/Windows-AGI-Mesh/.github/workflows/agi-mesh-benchmark-agent.yml@6f2aef13e5d1c9a573dbf62b6fb4cacfe61e659a
     with:
       suite: ${{ inputs.suite }}
       iterations: ${{ fromJSON(inputs.iterations) }}
-      mesh_ref: 595c78cfbce664decc78ca9f817a92cf2d5b3cf8
+      mesh_ref: 6f2aef13e5d1c9a573dbf62b6fb4cacfe61e659a
     permissions:
       contents: read
