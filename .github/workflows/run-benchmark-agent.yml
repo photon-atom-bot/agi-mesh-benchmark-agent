@@ -16,8 +16,8 @@ on:
       iterations:
         description: Iterations per benchmark (1 to 1000000)
         required: true
-        type: number
-        default: 10000
+        type: string
+        default: "10000"
 
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
     uses: alexandrepedrosaai/Windows-AGI-Mesh/.github/workflows/agi-mesh-benchmark-agent.yml@595c78cfbce664decc78ca9f817a92cf2d5b3cf8
     with:
       suite: ${{ inputs.suite }}
-      iterations: ${{ inputs.iterations }}
+      iterations: ${{ fromJSON(inputs.iterations) }}
       mesh_ref: 595c78cfbce664decc78ca9f817a92cf2d5b3cf8
     permissions:
       contents: read
