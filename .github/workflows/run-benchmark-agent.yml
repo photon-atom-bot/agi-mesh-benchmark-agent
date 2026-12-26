@@ -1,0 +1,34 @@
+name: Run Windows AGI Mesh benchmark
+run-name: Benchmark ${{ inputs.suite }} on Windows-AGI-Mesh
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Benchmark suite
+        required: true
+        type: choice
+        default: all
+        options:
+          - all
+          - reasoning
+          - serialization
+      iterations:
+        description: Iterations per benchmark (1 to 1000000)
+        required: true
+        type: number
+        default: 10000
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    name: Run pinned reusable benchmark workflow
+    uses: alexandrepedrosaai/Windows-AGI-Mesh/.github/workflows/agi-mesh-benchmark-agent.yml@595c78cfbce664decc78ca9f817a92cf2d5b3cf8
+    with:
+      suite: ${{ inputs.suite }}
+      iterations: ${{ inputs.iterations }}
+      mesh_ref: 595c78cfbce664decc78ca9f817a92cf2d5b3cf8
+    permissions:
+      contents: read
